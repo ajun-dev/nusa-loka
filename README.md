@@ -2,7 +2,7 @@
 
 **NusaLoka** (`v1.0.0`) is a museum-grade, frontend-only digital exhibition and procedural generative atelier celebrating six iconic Indonesian architectural and textile masterpieces. Built with High-DPI HTML5 `<canvas>`, zero external image dependencies, live W3C WCAG 2.2 pigment contrast auditing, and W3C Design Tokens export, it pairs refined archival gallery typography with strict SOLID TypeScript architecture.
 
-- **Live Production Demo:** [https://nusa-loka.vercel.app/](https://nusa-loka.vercel.app/)
+- **Live Production Demo:** [https://nusa-loka-rho.vercel.app/](https://nusa-loka-rho.vercel.app/)
 - **Source Code:** [https://github.com/ajun-dev/nusa-loka](https://github.com/ajun-dev/nusa-loka)
 - **OpenAPI 3.1 Contract:** [`docs/openapi/exhibition-catalog.openapi.yaml`](./docs/openapi/exhibition-catalog.openapi.yaml)
 

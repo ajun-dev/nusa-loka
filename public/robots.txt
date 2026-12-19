@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nusa-loka.vercel.app/sitemap.xml
+Sitemap: https://nusa-loka-rho.vercel.app/sitemap.xml

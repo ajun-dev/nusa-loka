@@ -3,7 +3,7 @@ import type { ExhibitCatalogProvider } from '../domain/ports';
 import { exhibitionCatalogSchema, formatZodIssues } from '../domain/schemas';
 import type { ExhibitionCatalog, ProblemDetails, Result } from '../domain/types';
 
-const PROBLEM_TYPE_BASE = 'https://nusa-loka.vercel.app/problems';
+const PROBLEM_TYPE_BASE = 'https://nusa-loka-rho.vercel.app/problems';
 
 export function createProblemDetails(params: {
   readonly slug: string;
