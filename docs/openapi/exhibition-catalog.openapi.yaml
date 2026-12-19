@@ -1,0 +1,233 @@
+openapi: 3.1.0
+info:
+  title: NusaLoka Exhibition Catalog Static API
+  version: 1.0.0
+  description: >
+    Versioned static contract serving the six curated Indonesian architectural and textile
+    masterpieces, verified pigment swatches, interactive annotation hotspots, and default
+    procedural studio parameters for NusaLoka. Error responses follow RFC 9457 Problem Details
+    and RFC 9110 HTTP semantics.
+  license:
+    name: MIT
+servers:
+  - url: /
+    description: Relative origin server (local Vite dev preview or Vercel production deployment)
+paths:
+  /api/v1/exhibits.json:
+    get:
+      operationId: getExhibitionCatalog
+      summary: Retrieve the curated Nusantara exhibition catalog
+      responses:
+        '200':
+          description: Valid exhibition catalog
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExhibitionCatalog'
+        '404':
+          description: Exhibition catalog not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '422':
+          description: Exhibition catalog failed schema validation
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '500':
+          description: Unexpected server or network retrieval failure
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+components:
+  schemas:
+    ExhibitSlug:
+      type: string
+      enum:
+        - parang
+        - sumba
+        - borobudur
+        - tongkonan
+        - songket
+        - kawung
+    LightingMode:
+      type: string
+      enum:
+        - daylight
+        - museum
+        - twilight
+    PigmentSwatch:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - source
+        - hex
+        - role
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        source:
+          type: string
+        hex:
+          type: string
+          pattern: '^#[0-9A-Fa-f]{6}$'
+        role:
+          type: string
+          enum:
+            - primary
+            - background
+            - ink
+            - accent
+    AnnotationHotspot:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - xPercent
+        - yPercent
+        - label
+        - note
+      properties:
+        id:
+          type: string
+        xPercent:
+          type: number
+          minimum: 5
+          maximum: 95
+        yPercent:
+          type: number
+          minimum: 5
+          maximum: 95
+        label:
+          type: string
+        note:
+          type: string
+    StudioDefaults:
+      type: object
+      additionalProperties: false
+      required:
+        - density
+        - symmetryPreset
+        - lighting
+        - paletteId
+      properties:
+        density:
+          type: integer
+          minimum: 3
+          maximum: 9
+        symmetryPreset:
+          type: integer
+          enum: [0, 30, 45, 90]
+        lighting:
+          $ref: '#/components/schemas/LightingMode'
+        paletteId:
+          $ref: '#/components/schemas/ExhibitSlug'
+    Exhibit:
+      type: object
+      additionalProperties: false
+      required:
+        - slug
+        - plateNumber
+        - title
+        - subtitle
+        - region
+        - era
+        - medium
+        - curatorialEssay
+        - accentHex
+        - ambientHex
+        - inkOnAccentHex
+        - palette
+        - hotspots
+        - defaultStudio
+      properties:
+        slug:
+          $ref: '#/components/schemas/ExhibitSlug'
+        plateNumber:
+          type: string
+        title:
+          type: string
+        subtitle:
+          type: string
+        region:
+          type: string
+        era:
+          type: string
+        medium:
+          type: string
+        curatorialEssay:
+          type: string
+        accentHex:
+          type: string
+          pattern: '^#[0-9A-Fa-f]{6}$'
+        ambientHex:
+          type: string
+          pattern: '^#[0-9A-Fa-f]{6}$'
+        inkOnAccentHex:
+          type: string
+          pattern: '^#[0-9A-Fa-f]{6}$'
+        palette:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items:
+            $ref: '#/components/schemas/PigmentSwatch'
+        hotspots:
+          type: array
+          minItems: 3
+          maxItems: 4
+          items:
+            $ref: '#/components/schemas/AnnotationHotspot'
+        defaultStudio:
+          $ref: '#/components/schemas/StudioDefaults'
+    ExhibitionCatalog:
+      type: object
+      additionalProperties: false
+      required:
+        - schemaVersion
+        - exhibitionTitle
+        - curatorialStatement
+        - exhibits
+      properties:
+        schemaVersion:
+          type: string
+          const: '1.0.0'
+        exhibitionTitle:
+          type: string
+        curatorialStatement:
+          type: string
+        exhibits:
+          type: array
+          minItems: 6
+          maxItems: 6
+          items:
+            $ref: '#/components/schemas/Exhibit'
+    ProblemDetails:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - title
+        - status
+        - detail
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
